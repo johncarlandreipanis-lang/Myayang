@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffe6e6, #ffb3ba);
+            color: #d63384;
+            text-align: center;
+            padding: 50px;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            animation: fadeIn 2s ease-in;
+        }
+        p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        button {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        button:hover {
+            background-color: #ff1493;
+            transform: scale(1.05);
+        }
+        #message {
+            display: none;
+            font-size: 1.5em;
+            margin-top: 30px;
+            animation: slideIn 1s ease-out;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideIn {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 2em; }
+            button { padding: 12px 25px; font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Will You Be My Valentine?</h1>
+    <p>Choose your answer below...</p>
+    <div class="buttons">
+        <button onclick="respond('yes')">Yes! ❤️</button>
+        <button onclick="respond('no')">No 😢</button>
+    </div>
+    <div id="message"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        function respond(answer) {
+            const messageDiv = document.getElementById('message');
+            if (answer === 'yes') {
+                messageDiv.innerHTML = `
+                    <p>Yay! I love you so much! Happy Valentine's Day! 💕</p>
+                    <img src="https://via.placeholder.com/400x300/ff69b4/ffffff?text=Forever+Together" alt="Love">
+                `;
+                confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+            } else {
+                messageDiv.innerHTML = `
+                    <p>Aww, that's okay! Maybe next time? 😊</p>
+                    <img src="https://via.placeholder.com/400x300/ffb3ba/ffffff?text=Friends+Forever" alt="Friends">
+                `;
+            }
+            messageDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
